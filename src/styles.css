@@ -1841,3 +1841,130 @@ h3 {
     grid-template-columns: 1fr;
   }
 }
+
+/* ---------- Ajustes Andrea (dez/2026) ---------- */
+.hero-services {
+  list-style: none;
+  padding: 0;
+  margin-top: 16px;
+  display: grid;
+  gap: 8px;
+  max-width: 575px;
+}
+.hero-services li {
+  position: relative;
+  padding-left: 22px;
+  color: var(--light);
+  font-size: 17px;
+  font-weight: 500;
+  line-height: 1.5;
+}
+.hero-services li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.6em;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--gradient-brand);
+}
+.hero-reach {
+  color: var(--dark-muted);
+  font-size: 15px;
+  font-weight: 300;
+  margin-top: 16px;
+}
+.hero-label small {
+  max-width: 220px;
+}
+.package-badge > div {
+  display: grid;
+  gap: 1px;
+}
+.package-badge small {
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--muted-foreground);
+}
+a.location {
+  align-items: flex-start;
+  line-height: 1.6;
+  transition: color 0.2s;
+}
+a.location:hover {
+  color: var(--foreground);
+}
+a.location svg {
+  flex-shrink: 0;
+  margin-top: 3px;
+}
+a.location strong {
+  display: block;
+  color: var(--foreground);
+  font-size: 14px;
+}
+.bio-section {
+  background: var(--secondary);
+}
+.bio-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  gap: 80px;
+  align-items: start;
+}
+.bio-heading {
+  position: sticky;
+  top: 120px;
+}
+.bio-role {
+  font-family: var(--font-hand);
+  color: var(--magenta);
+  font-size: 30px;
+  margin-top: 6px;
+}
+.bio-highlights {
+  list-style: none;
+  padding: 0;
+  margin-top: 30px;
+  border-top: 1px solid var(--border);
+}
+.bio-highlights li {
+  padding: 14px 0;
+  border-bottom: 1px solid var(--border);
+  font-weight: 600;
+  font-size: 15px;
+}
+.bio-copy p {
+  font-size: 18px;
+  line-height: 1.8;
+  color: var(--muted-foreground);
+}
+.bio-copy p + p {
+  margin-top: 20px;
+}
+.bio-copy p:first-child {
+  color: var(--foreground);
+  font-size: 20px;
+}
+@media (max-width: 800px) {
+  .bio-layout {
+    grid-template-columns: 1fr;
+    gap: 36px;
+  }
+  .bio-heading {
+    position: static;
+  }
+  .bio-copy p {
+    font-size: 16px;
+  }
+  .bio-copy p:first-child {
+    font-size: 18px;
+  }
+  .hero-services li {
+    font-size: 15px;
+  }
+  .package-badge small {
+    font-size: 11px;
+  }
+}

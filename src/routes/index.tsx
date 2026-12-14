@@ -6,7 +6,6 @@ import {
   ChevronRight,
   Droplet,
   Instagram,
-  Link2,
   Menu,
   X,
   Coffee,
@@ -44,7 +43,7 @@ export const Route = createFileRoute("/")({
       {
         property: "og:description",
         content:
-          "Educação em café com técnica e afeto: aulas presenciais e on-line, rotulagem de cafés e experiências para empresas.",
+          "Educação em café com técnica e propósito: aulas presenciais e on-line, consultoria técnica em rotulagem e experiências para empresas e eventos.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -52,6 +51,10 @@ export const Route = createFileRoute("/")({
   }),
   component: Index,
 });
+
+const MAPS_URL =
+  "https://www.google.com/maps/search/?api=1&query=" +
+  encodeURIComponent("Av. do Cursino, 131, São Paulo - SP, 04133-000");
 
 const navigation = [
   { label: "Cursos", id: "cursos" },
@@ -203,12 +206,19 @@ function CoffeePackage() {
           </div>
         </div>
       </div>
-      {["Informações obrigatórias", "Origem e processo", "Notas sensoriais"].map((text, index) => (
-        <div className={`package-badge package-badge-${index + 1}`} key={text}>
+      {[
+        ["Informações obrigatórias", null],
+        ["Adequação às normas", "Anvisa, MAPA e Inmetro"],
+        ["Comunicação estratégica", "para cafés especiais"],
+      ].map(([title, detail], index) => (
+        <div className={`package-badge package-badge-${index + 1}`} key={title}>
           <span>
             <Check />
           </span>
-          {text}
+          <div>
+            {title}
+            {detail && <small>{detail}</small>}
+          </div>
         </div>
       ))}
     </div>
@@ -311,10 +321,13 @@ function Index() {
               <h1>
                 Aprenda café com quem <span className="gradient-text">vive o café.</span>
               </h1>
-              <p className="hero-description">
-                Formação para baristas e coffee lovers, consultoria em rotulagem de cafés e
-                experiências com café para empresas — presencial, on-line e pelo Brasil.
-              </p>
+              <p className="hero-description">Educação, consultoria e experiências com café.</p>
+              <ul className="hero-services">
+                <li>Formação completa para baristas</li>
+                <li>Cursos livres para apreciadores</li>
+                <li>Consultoria técnica em rotulagem para marcas de café</li>
+              </ul>
+              <p className="hero-reach">Atuação presencial, on-line e pelo Brasil.</p>
               <div className="hero-actions">
                 <Button variant="brand" asChild>
                   <a href="#cursos">
@@ -344,18 +357,18 @@ function Index() {
             </div>
             <div className="hero-art">
               <Brand markOnly />
-              <a className="hero-label hero-label-top" href="#rotulagem">
-                <span className="icon-tile icon-orange">🏷️</span>
-                <span>
-                  <strong>Rótulos</strong>
-                  <small>que vendem e informam</small>
-                </span>
-              </a>
-              <a className="hero-label hero-label-bottom" href="#lab">
+              <a className="hero-label hero-label-top" href="#lab">
                 <span className="icon-tile icon-pink">☕</span>
                 <span>
-                  <strong>Lab em SP</strong>
-                  <small>aulas presenciais</small>
+                  <strong>Lab Escola de Café</strong>
+                  <small>aulas presenciais em SP</small>
+                </span>
+              </a>
+              <a className="hero-label hero-label-bottom" href="#rotulagem">
+                <span className="icon-tile icon-orange">🏷️</span>
+                <span>
+                  <strong>Rotulagem</strong>
+                  <small>adequação às normas e comunicação estratégica</small>
                 </span>
               </a>
             </div>
@@ -367,10 +380,10 @@ function Index() {
             <div className="section-heading reveal">
               <Kicker>Cursos</Kicker>
               <h2>
-                Do primeiro espresso à<br className="desktop-break" />{" "}
+                Do café de casa à<br className="desktop-break" />{" "}
                 <span className="gradient-text">bancada profissional.</span>
               </h2>
-              <p>Aulas práticas de café e barismo no formato que encaixa na sua rotina.</p>
+              <p>Domine as técnicas de extração e aprenda a ciência do café na prática.</p>
             </div>
             <div className="course-grid">
               {activeCourses(courses).map((course) => (
@@ -429,21 +442,21 @@ function Index() {
             <div className="label-copy reveal">
               <Kicker>Consultoria em rotulagem</Kicker>
               <h2>
-                O rótulo é a primeira <span className="gradient-text">prova do seu café.</span>
+                O rótulo é o primeiro <span className="gradient-text">gole do seu café.</span>
               </h2>
               <p className="section-description">
                 Ajudamos torrefações e marcas a criar rótulos corretos, claros e que valorizam o
-                café que está dentro do pacote.
+                café e a embalagem.
               </p>
               <ol className="label-benefits">
                 {[
                   [
                     "Informações certas",
-                    "O que precisa constar no rótulo, sem erro e sem excesso.",
+                    "O que o seu rótulo deve informar e a posição correta de cada informação, segundo as normas.",
                   ],
                   [
                     "A história do café",
-                    "Origem, produtor, processo e torra comunicados com clareza.",
+                    "Seu café conta uma história. Use a embalagem de forma estratégica.",
                   ],
                   ["Linguagem que vende", "Notas sensoriais e descrições que o cliente entende."],
                 ].map(([title, text], index) => (
@@ -472,7 +485,9 @@ function Index() {
                 <br className="desktop-break" /> para o seu time e seus clientes.
               </h2>
               <p>
-                Conteúdo, degustação e conversa boa sobre café, levados até a sua empresa ou evento.
+                Conteúdo, descompressão e entretenimento: o café como fio condutor em degustações,
+                oficinas, team building e experiências sensoriais que conectam. Levamos para
+                empresas e eventos sociais.
               </p>
             </div>
             <div className="company-grid">
@@ -542,13 +557,13 @@ function Index() {
                 loading="lazy"
               />
               <span className="about-photo-tag">
-                <Coffee /> técnica + afeto
+                <Coffee /> técnica + propósito
               </span>
             </div>
             <div className="about-copy reveal">
               <p className="handwritten about-eyebrow">o que é a cafeística?</p>
               <h2>
-                Educação em café com <span className="gradient-text">técnica e afeto.</span>
+                Educação em café com <span className="gradient-text">técnica e propósito.</span>
               </h2>
               <p className="section-description">
                 Acreditamos que o café é um caminho para aprender, compartilhar e se conectar. Da
@@ -556,7 +571,7 @@ function Index() {
                 cuidado e paixão.
               </p>
               <p className="section-description">
-                No Cafeística Lab, em São Paulo, on-line ou pelo Brasil, a gente transforma
+                No Cafeística Lab, em São Paulo, on-line ou pelo Brasil, nós transformamos
                 curiosidade em prática — e café em encontro.
               </p>
               <div className="about-stats">
@@ -581,6 +596,52 @@ function Index() {
               >
                 <Instagram /> Acompanhe a @cafeistica <ArrowRight />
               </a>
+            </div>
+          </div>
+        </section>
+
+        <section id="andrea" className="bio-section section-space">
+          <div className="container bio-layout">
+            <div className="bio-heading reveal">
+              <Kicker>Quem ensina</Kicker>
+              <h2>
+                Andrea <span className="gradient-text">Menocci</span>
+              </h2>
+              <p className="bio-role">Fundadora da Cafeística</p>
+              <ul className="bio-highlights">
+                <li>Instrutora certificada BSCA Academy e SCA</li>
+                <li>Juíza certificada pela SCA</li>
+                <li>Rotulagem de mais de 100 marcas</li>
+              </ul>
+            </div>
+            <div className="bio-copy reveal">
+              <p>
+                Andrea Menocci é nutricionista, barista e pós-graduada em Gastronomia e Docência do
+                Ensino Superior. Barista e criadora de conteúdo desde 2017, é instrutora de Barismo
+                certificada pela BSCA Academy e pela SCA (Specialty Coffee Association), além de
+                docente em cursos do Sindicafé-SP e do Cult SP Pró.
+              </p>
+              <p>
+                Com atuação no cenário competitivo do café, é juíza certificada pela SCA e integra
+                equipes de julgamento dos Campeonatos Brasileiros de Barismo, nas modalidades
+                Barista, Brewers, Latte Art e Coffee in Good Spirits. Também atua como juíza em
+                competições como Copa Barista, Campeonato Brasileiro de Aeropress, entre outros
+                eventos do setor.
+              </p>
+              <p>
+                Especialista em rotulagem de cafés, atua como consultora técnica e já contribuiu
+                para a adequação de embalagens de mais de 100 marcas, auxiliando empresas a
+                comunicar seus produtos com clareza, responsabilidade e conformidade regulatória.
+              </p>
+              <p>
+                À frente da Cafeística, atua na interseção entre educação, conhecimento técnico e
+                experiências com café. Forma baristas, compartilha conhecimento e desenvolve
+                projetos educativos e criativos que ampliam a compreensão sobre o universo do café.
+              </p>
+              <p>
+                É reconhecida pela excelência didática e pela capacidade de traduzir conhecimentos
+                técnicos e científicos em uma comunicação clara, acessível e envolvente.
+              </p>
             </div>
           </div>
         </section>
@@ -612,7 +673,7 @@ function Index() {
                 Vamos conversar <span className="gradient-text">sobre café?</span>
               </h2>
               <p className="section-description">
-                Conte o que você tem em mente. A gente encontra a melhor experiência para você.
+                Conte o que você tem em mente. Nós encontramos a melhor experiência para você.
               </p>
               <div className="contact-links">
                 <a
@@ -626,16 +687,6 @@ function Index() {
                   <span>
                     <small>Instagram</small>
                     <strong>@cafeistica</strong>
-                  </span>
-                  <ArrowRight />
-                </a>
-                <a href="https://linktr.ee/cafeistica" target="_blank" rel="noopener noreferrer">
-                  <span className="contact-icon">
-                    <Link2 />
-                  </span>
-                  <span>
-                    <small>Todos os nossos links</small>
-                    <strong>linktr.ee/cafeistica</strong>
                   </span>
                   <ArrowRight />
                 </a>
@@ -654,9 +705,15 @@ function Index() {
                   <ArrowRight />
                 </a>
               </div>
-              <p className="location">
-                <MapPin /> São Paulo · SP — e pelo Brasil
-              </p>
+              <a className="location" href={MAPS_URL} target="_blank" rel="noopener noreferrer">
+                <MapPin />
+                <span>
+                  <strong>Cafeística Lab</strong>
+                  Av. do Cursino, 131, sala 4 · Metrô Alto do Ipiranga
+                  <br />
+                  São Paulo · SP · CEP 04133-000
+                </span>
+              </a>
             </div>
             <form className="contact-form reveal" onSubmit={sendContact}>
               <div className="form-row">
@@ -691,7 +748,7 @@ function Index() {
                   </option>
                   <option>Cursos</option>
                   <option>Rotulagem</option>
-                  <option>Empresas</option>
+                  <option>Eventos</option>
                   <option>Outro</option>
                 </select>
               </label>
@@ -721,7 +778,7 @@ function Index() {
                 <Brand />
               </a>
               <p>
-                Educação em café com técnica e afeto.
+                Educação em café com técnica e propósito.
                 <br />
                 Uma boa xícara começa com uma boa história.
               </p>
@@ -746,10 +803,9 @@ function Index() {
               <a href={whatsappUrl("Olá, Cafeística!")} target="_blank" rel="noopener noreferrer">
                 +55 11 99877-2919
               </a>
-              <a href="https://linktr.ee/cafeistica" target="_blank" rel="noopener noreferrer">
-                linktr.ee/cafeistica
+              <a href={MAPS_URL} target="_blank" rel="noopener noreferrer">
+                Av. do Cursino, 131, sala 4 · São Paulo · SP
               </a>
-              <span>São Paulo · SP</span>
             </div>
           </div>
           <div className="footer-bottom">

@@ -1744,6 +1744,16 @@ h3 {
   padding: 26px 32px 20px;
   border-bottom: 1px solid var(--border);
 }
+.catalog-dialog-head > img {
+  flex: none;
+  width: 92px;
+  height: 92px;
+  margin: -8px 0 -8px -8px;
+}
+.catalog-dialog-head > div {
+  flex: 1;
+  align-self: center;
+}
 .catalog-dialog-head h2 {
   font-size: 32px;
   line-height: 1.1;
@@ -1999,8 +2009,15 @@ h3 {
   .catalog-dialog-head {
     padding: 18px 20px 16px;
   }
+  .catalog-dialog-head {
+    gap: 12px;
+  }
+  .catalog-dialog-head > img {
+    width: 68px;
+    height: 68px;
+  }
   .catalog-dialog-head h2 {
-    font-size: 26px;
+    font-size: 24px;
   }
   .catalog-dialog-head p {
     font-size: 15px;
@@ -2105,6 +2122,11 @@ a.location strong {
   border-bottom: 1px solid var(--border);
   font-weight: 600;
   font-size: 15px;
+}
+.bio-icon {
+  width: min(100%, 260px);
+  height: auto;
+  margin-top: 28px;
 }
 .bio-copy p {
   font-size: 18px;

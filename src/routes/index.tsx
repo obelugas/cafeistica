@@ -31,6 +31,7 @@ import {
   type CatalogCategory,
 } from "@/lib/cafeistica";
 import iconeCoador from "@/assets/icones/coador.webp";
+import iconeRoda from "@/assets/icones/roda-sensorial.webp";
 import iconeXicara from "@/assets/icones/xicara.webp";
 import workshopPhoto from "@/assets/coffee-workshop.jpg";
 import educatorPhoto from "@/assets/coffee-educator.jpg";
@@ -168,6 +169,7 @@ function CategoryDialog({ category }: { category: CatalogCategory }) {
       <Dialog.Overlay className="catalog-overlay" />
       <Dialog.Content className="catalog-dialog">
         <div className="catalog-dialog-head">
+          <img src={current?.icon} alt="" width={360} height={360} />
           <div>
             <Dialog.Title>{current?.label}</Dialog.Title>
             <Dialog.Description>{current?.description}</Dialog.Description>
@@ -681,6 +683,14 @@ function Index() {
                 <li>Juíza certificada pela SCA</li>
                 <li>Rotulagem de mais de 100 marcas</li>
               </ul>
+              <img
+                className="bio-icon"
+                src={iconeRoda}
+                alt="Ilustração da roda sensorial do café: acidez, doçura, corpo e amargor"
+                width={640}
+                height={640}
+                loading="lazy"
+              />
             </div>
             <div className="bio-copy reveal">
               <p>

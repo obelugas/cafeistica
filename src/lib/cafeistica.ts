@@ -1,6 +1,9 @@
 import iconeAroma from "@/assets/icones/aroma.webp";
-import iconeCoador from "@/assets/icones/coador.webp";
-import iconeRoda from "@/assets/icones/roda-sensorial.webp";
+import iconeBarista from "@/assets/icones/barista.webp";
+import iconeCappuccino from "@/assets/icones/cappuccino.webp";
+import iconeEspresso from "@/assets/icones/espresso.webp";
+import iconeExtracao from "@/assets/icones/extracao.webp";
+import iconeLaboratorio from "@/assets/icones/laboratorio.webp";
 import iconeXicara from "@/assets/icones/xicara.webp";
 import labPhoto from "@/assets/coffee-lab.jpg";
 import categoriaRapidos from "@/assets/categorias/cursos-rapidos.jpg";
@@ -53,7 +56,7 @@ export const courses: Course[] = [
     vacancies: null,
     photo: labPhoto,
     active: true,
-    icon: iconeCoador,
+    icon: iconeExtracao,
   },
   {
     id: "online",
@@ -65,7 +68,7 @@ export const courses: Course[] = [
     vacancies: null,
     photo: null,
     active: true,
-    icon: iconeXicara,
+    icon: iconeCappuccino,
   },
   {
     id: "personal",
@@ -78,7 +81,7 @@ export const courses: Course[] = [
     vacancies: null,
     photo: null,
     active: true,
-    icon: iconeAroma,
+    icon: iconeBarista,
   },
   {
     id: "brasil",
@@ -90,7 +93,7 @@ export const courses: Course[] = [
     vacancies: null,
     photo: null,
     active: true,
-    icon: iconeRoda,
+    icon: iconeAroma,
   },
 ];
 
@@ -105,24 +108,28 @@ export const catalogCategories: {
   label: string;
   description: string;
   photo: string;
+  icon: string;
 }[] = [
   {
     id: "rapidos",
     label: "Cursos rápidos",
     description: "Cafeística Lab Express: o primeiro passo no café de qualidade.",
     photo: categoriaRapidos,
+    icon: iconeXicara,
   },
   {
     id: "formacao",
     label: "Formação barista",
     description: "Para quem quer trabalhar com café, do básico ao avançado.",
     photo: categoriaFormacao,
+    icon: iconeEspresso,
   },
   {
     id: "imersoes",
     label: "Imersões avançadas",
     description: "Um dia inteiro de prática para aprofundar técnica e sensorial.",
     photo: categoriaImersoes,
+    icon: iconeLaboratorio,
   },
 ];
 

@@ -28,6 +28,7 @@ import palestraMetodos from "@/assets/empresas/palestra-metodos.jpg";
 import eventoBatePapo from "@/assets/empresas/evento-bate-papo.jpg";
 import eventoDemonstracao from "@/assets/empresas/evento-demonstracao.jpg";
 import eventoGrupo from "@/assets/empresas/evento-grupo.jpg";
+import eventoKrups from "@/assets/empresas/evento-krups.jpg";
 
 export const WHATSAPP_NUMBER = "5511998772919";
 
@@ -366,11 +367,6 @@ export interface CompanyService {
   photos: { src: string; alt: string }[];
 }
 
-const fotoPlateia = {
-  src: corporativoPlateia,
-  alt: "Andrea ao microfone conduz uma experiência com café para um grupo sentado em U",
-};
-
 export const companyServices: CompanyService[] = [
   {
     id: "corporativo",
@@ -378,7 +374,10 @@ export const companyServices: CompanyService[] = [
     description: "Degustações e workshops para equipes, clientes e datas especiais.",
     message: "Olá, Cafeística! Quero uma experiência corporativa com café.",
     photos: [
-      fotoPlateia,
+      {
+        src: corporativoPlateia,
+        alt: "Andrea ao microfone conduz uma experiência com café para um grupo sentado em U",
+      },
       { src: corporativoPratica, alt: "Participantes preparam café coado em uma oficina" },
       { src: corporativoTurma, alt: "Turma acompanha a apresentação da Andrea" },
       { src: corporativoCoado, alt: "Café coado em primeiro plano e grupo preparando café à mesa" },
@@ -411,8 +410,8 @@ export const companyServices: CompanyService[] = [
         src: eventoDemonstracao,
         alt: "Mesa de preparo de café e Andrea diante do público do evento",
       },
+      { src: eventoKrups, alt: "Andrea apresenta cafés em um estande da Krups para convidadas" },
       { src: eventoGrupo, alt: "Andrea e participantes comemoram ao final do evento" },
-      fotoPlateia,
     ],
   },
 ];

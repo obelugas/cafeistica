@@ -588,17 +588,17 @@ function Index() {
               <img
                 className="educator-photo"
                 src={educatorPhoto}
-                alt="Andrea, fundadora da Cafeística"
+                alt="Andrea, fundadora da Cafeística, sorrindo diante de uma estante com métodos de preparo"
                 width={800}
-                height={1008}
+                height={942}
                 loading="lazy"
               />
               <img
                 className="lab-photo"
                 src={labPhoto}
-                alt="Andrea no Cafeística Lab"
+                alt="Andrea prepara um café coado"
                 width={1008}
-                height={752}
+                height={746}
                 loading="lazy"
               />
               <span className="about-photo-tag">

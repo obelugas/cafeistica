@@ -4,6 +4,7 @@ import {
   activeCourses,
   catalog,
   catalogCategories,
+  companyServices,
   contactMessage,
   courses,
   parseCatalogCategory,
@@ -50,6 +51,13 @@ describe("Cafeística contact and courses", () => {
     for (const category of catalogCategories) {
       expect(category.photo).toBeTruthy();
       expect(activeCatalog(catalog).some((item) => item.category === category.id)).toBe(true);
+    }
+  });
+  it("gives every company service a gallery of distinct, described photos", () => {
+    expect(companyServices.map((service) => service.photos.length)).toEqual([4, 5, 4]);
+    for (const { photos } of companyServices) {
+      expect(new Set(photos.map((photo) => photo.src)).size).toBe(photos.length);
+      expect(photos.every((photo) => photo.alt)).toBe(true);
     }
   });
   it("only opens known categories from the URL", () => {

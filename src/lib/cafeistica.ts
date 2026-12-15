@@ -16,6 +16,18 @@ import baristaFundamental from "@/assets/cursos/barista-fundamental.jpg";
 import baristaCientifico from "@/assets/cursos/barista-cientifico.jpg";
 import cienciaCoado from "@/assets/cursos/ciencia-do-coado.jpg";
 import oficinaSensorial from "@/assets/cursos/oficina-sensorial.jpg";
+import corporativoPlateia from "@/assets/empresas/corporativo-plateia.jpg";
+import corporativoPratica from "@/assets/empresas/corporativo-pratica.jpg";
+import corporativoTurma from "@/assets/empresas/corporativo-turma.jpg";
+import corporativoCoado from "@/assets/empresas/corporativo-coado.jpg";
+import palestraMicrofone from "@/assets/empresas/palestra-microfone.jpg";
+import palestraPalco from "@/assets/empresas/palestra-palco.jpg";
+import palestraClassificacao from "@/assets/empresas/palestra-classificacao.jpg";
+import palestraTenda from "@/assets/empresas/palestra-tenda.jpg";
+import palestraMetodos from "@/assets/empresas/palestra-metodos.jpg";
+import eventoBatePapo from "@/assets/empresas/evento-bate-papo.jpg";
+import eventoDemonstracao from "@/assets/empresas/evento-demonstracao.jpg";
+import eventoGrupo from "@/assets/empresas/evento-grupo.jpg";
 
 export const WHATSAPP_NUMBER = "5511998772919";
 
@@ -343,3 +355,64 @@ export const formatBRL = (value: number) =>
     currency: "BRL",
     minimumFractionDigits: value % 1 === 0 ? 0 : 2,
   });
+
+/* ---------- Para empresas ---------- */
+
+export interface CompanyService {
+  id: string;
+  name: string;
+  description: string;
+  message: string;
+  photos: { src: string; alt: string }[];
+}
+
+const fotoPlateia = {
+  src: corporativoPlateia,
+  alt: "Andrea ao microfone conduz uma experiência com café para um grupo sentado em U",
+};
+
+export const companyServices: CompanyService[] = [
+  {
+    id: "corporativo",
+    name: "Experiências corporativas com café",
+    description: "Degustações e workshops para equipes, clientes e datas especiais.",
+    message: "Olá, Cafeística! Quero uma experiência corporativa com café.",
+    photos: [
+      fotoPlateia,
+      { src: corporativoPratica, alt: "Participantes preparam café coado em uma oficina" },
+      { src: corporativoTurma, alt: "Turma acompanha a apresentação da Andrea" },
+      { src: corporativoCoado, alt: "Café coado em primeiro plano e grupo preparando café à mesa" },
+    ],
+  },
+  {
+    id: "palestras",
+    name: "Palestras",
+    description: "Sobre café, suas histórias e possibilidades. Conteúdo que inspira e aproxima.",
+    message: "Olá, Cafeística! Quero saber mais sobre palestras.",
+    photos: [
+      { src: palestraMicrofone, alt: "Andrea fala ao microfone durante uma palestra" },
+      { src: palestraPalco, alt: "Andrea no palco em palestra sobre a matéria-prima do café" },
+      { src: palestraTenda, alt: "Público assiste à palestra da Andrea em uma tenda ao ar livre" },
+      {
+        src: palestraMetodos,
+        alt: "Andrea apresenta métodos de preparo diante de uma mesa de café",
+      },
+      { src: palestraClassificacao, alt: "Andrea explica a classificação de grãos de café" },
+    ],
+  },
+  {
+    id: "eventos",
+    name: "Apresentação em eventos",
+    description: "O café no centro da conversa. Uma presença que conecta pessoas e marcas.",
+    message: "Olá, Cafeística! Quero levar a Cafeística para um evento.",
+    photos: [
+      { src: eventoBatePapo, alt: "Andrea sorri em um bate-papo com outros convidados" },
+      {
+        src: eventoDemonstracao,
+        alt: "Mesa de preparo de café e Andrea diante do público do evento",
+      },
+      { src: eventoGrupo, alt: "Andrea e participantes comemoram ao final do evento" },
+      fotoPlateia,
+    ],
+  },
+];

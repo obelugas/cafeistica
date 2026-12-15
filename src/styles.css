@@ -681,15 +681,13 @@ h3 {
 }
 .company-grid {
   display: grid;
-  grid-template-columns: 1.3fr 1fr 1fr;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 24px;
 }
 .company-card {
   position: relative;
   display: flex;
   flex-direction: column;
-  min-height: 375px;
-  padding: 30px;
   border: 1px solid color-mix(in oklch, var(--light) 12%, transparent);
   border-radius: 24px;
   background: var(--plum-soft);
@@ -698,6 +696,97 @@ h3 {
 }
 .company-card:hover {
   transform: translateY(-5px);
+}
+.company-link {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: 28px 30px 30px;
+}
+.company-link:focus-visible {
+  outline-offset: -4px;
+}
+.gallery {
+  position: relative;
+}
+.gallery-track {
+  display: flex;
+  aspect-ratio: 5 / 4;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+}
+.gallery-track::-webkit-scrollbar {
+  display: none;
+}
+.gallery-track img {
+  flex: 0 0 100%;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+}
+.gallery-arrow {
+  position: absolute;
+  top: 50%;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: color-mix(in oklch, var(--plum) 62%, transparent);
+  color: var(--light);
+  cursor: pointer;
+  transform: translateY(-50%);
+  transition:
+    background 0.2s,
+    opacity 0.2s;
+}
+.gallery-arrow:hover {
+  background: var(--plum);
+}
+.gallery-arrow svg {
+  width: 22px;
+  height: 22px;
+}
+.gallery-prev {
+  left: 12px;
+}
+.gallery-next {
+  right: 12px;
+}
+.gallery-dots {
+  position: absolute;
+  inset: auto 0 0;
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+  padding: 34px 0 14px;
+  background: linear-gradient(0deg, color-mix(in oklch, var(--plum) 70%, transparent), transparent);
+  pointer-events: none;
+}
+.gallery-dots i {
+  width: 6px;
+  height: 6px;
+  border-radius: 6px;
+  background: color-mix(in oklch, var(--light) 60%, transparent);
+  transition: width 0.25s;
+}
+.gallery-dots .is-current {
+  width: 20px;
+  background: var(--orange);
+}
+@media (hover: hover) {
+  .gallery-arrow {
+    opacity: 0;
+  }
+  .gallery:hover .gallery-arrow,
+  .gallery-arrow:focus-visible {
+    opacity: 1;
+  }
 }
 .company-number {
   font-size: 42px;
@@ -722,32 +811,6 @@ h3 {
   margin-top: auto;
   padding-top: 16px;
   box-sizing: content-box;
-}
-.company-photo {
-  padding: 0;
-  border: 0;
-}
-.company-photo > img {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-.company-photo > div {
-  padding: 30px;
-  position: relative;
-  margin-top: auto;
-  background: linear-gradient(
-    0deg,
-    var(--plum) 0%,
-    color-mix(in oklch, var(--plum) 75%, transparent) 45%,
-    transparent
-  );
-  padding-top: 72px;
-}
-.company-photo .company-number {
-  margin-bottom: 15px;
 }
 .about-section {
   background: var(--background);
@@ -1089,14 +1152,8 @@ h3 {
   .company-grid {
     gap: 18px;
   }
-  .company-card {
+  .company-link {
     padding: 24px;
-  }
-  .company-photo {
-    padding: 0;
-  }
-  .company-photo > div {
-    padding: 65px 24px 24px;
   }
   .hero-label {
     padding: 14px;
@@ -1205,22 +1262,11 @@ h3 {
     grid-template-columns: minmax(0, 1fr);
     gap: 24px;
   }
-  .company-card {
-    min-height: 280px;
+  .company-link {
     padding: 30px;
-  }
-  .company-photo {
-    min-height: 390px;
-    padding: 0;
-  }
-  .company-photo > div {
-    padding: 95px 30px 30px;
   }
   .company-card h3 {
     font-size: 26px;
-  }
-  .company-photo .company-arrow {
-    display: none;
   }
   .company-card p {
     font-size: 18px;
@@ -1499,17 +1545,8 @@ h3 {
   .companies-section .section-heading {
     margin-bottom: 48px;
   }
-  .company-card {
-    padding: 29px;
-    min-height: 280px;
-    border-radius: 24px;
-  }
-  .company-photo {
-    min-height: 300px;
-    padding: 0;
-  }
-  .company-photo > div {
-    padding: 110px 28px 28px;
+  .company-link {
+    padding: 26px 28px 28px;
   }
   .company-number {
     font-size: 35px;
@@ -1598,7 +1635,8 @@ h3 {
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  html {
+  html,
+  .gallery-track {
     scroll-behavior: auto;
   }
   *,

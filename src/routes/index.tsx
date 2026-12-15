@@ -18,11 +18,13 @@ import {
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Brand, WhatsAppIcon } from "@/components/cafeistica-brand";
+import { PhotoGallery } from "@/components/photo-gallery";
 import {
   activeCatalog,
   activeCourses,
   catalog,
   catalogCategories,
+  companyServices,
   contactMessage,
   courses,
   formatBRL,
@@ -33,7 +35,6 @@ import {
 import iconeCoador from "@/assets/icones/coador.webp";
 import iconeRoda from "@/assets/icones/roda-sensorial.webp";
 import iconeXicara from "@/assets/icones/xicara.webp";
-import workshopPhoto from "@/assets/coffee-workshop.jpg";
 import educatorPhoto from "@/assets/coffee-educator.jpg";
 import labPhoto from "@/assets/coffee-lab.jpg";
 
@@ -561,48 +562,22 @@ function Index() {
               </p>
             </div>
             <div className="company-grid">
-              <a
-                className="company-card company-photo reveal"
-                href={whatsappUrl("Olá, Cafeística! Quero uma experiência corporativa com café.")}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <img
-                  src={workshopPhoto}
-                  alt="Andrea em uma conversa sobre café"
-                  width={1200}
-                  height={800}
-                  loading="lazy"
-                />
-                <div>
-                  <span className="handwritten company-number">01</span>
-                  <h3>Experiências corporativas com café</h3>
-                  <p>Degustações e workshops para equipes, clientes e datas especiais.</p>
-                  <ArrowRight className="company-arrow" />
-                </div>
-              </a>
-              <a
-                className="company-card reveal"
-                href={whatsappUrl("Olá, Cafeística! Quero saber mais sobre palestras.")}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <span className="handwritten company-number">02</span>
-                <h3>Palestras</h3>
-                <p>Sobre café, suas histórias e possibilidades. Conteúdo que inspira e aproxima.</p>
-                <ArrowRight className="company-arrow" />
-              </a>
-              <a
-                className="company-card reveal"
-                href={whatsappUrl("Olá, Cafeística! Quero levar a Cafeística para um evento.")}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <span className="handwritten company-number">03</span>
-                <h3>Apresentação em eventos</h3>
-                <p>O café no centro da conversa. Uma presença que conecta pessoas e marcas.</p>
-                <ArrowRight className="company-arrow" />
-              </a>
+              {companyServices.map((service, index) => (
+                <article key={service.id} className="company-card reveal">
+                  <PhotoGallery photos={service.photos} label={service.name} />
+                  <a
+                    className="company-link"
+                    href={whatsappUrl(service.message)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <span className="handwritten company-number">0{index + 1}</span>
+                    <h3>{service.name}</h3>
+                    <p>{service.description}</p>
+                    <ArrowRight className="company-arrow" aria-hidden="true" />
+                  </a>
+                </article>
+              ))}
             </div>
           </div>
         </section>

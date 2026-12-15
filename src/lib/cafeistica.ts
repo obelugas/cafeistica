@@ -22,7 +22,6 @@ import corporativoTurma from "@/assets/empresas/corporativo-turma.jpg";
 import corporativoCoado from "@/assets/empresas/corporativo-coado.jpg";
 import palestraMicrofone from "@/assets/empresas/palestra-microfone.jpg";
 import palestraPalco from "@/assets/empresas/palestra-palco.jpg";
-import palestraClassificacao from "@/assets/empresas/palestra-classificacao.jpg";
 import palestraTenda from "@/assets/empresas/palestra-tenda.jpg";
 import palestraMetodos from "@/assets/empresas/palestra-metodos.jpg";
 import eventoBatePapo from "@/assets/empresas/evento-bate-papo.jpg";
@@ -396,7 +395,6 @@ export const companyServices: CompanyService[] = [
         src: palestraMetodos,
         alt: "Andrea apresenta métodos de preparo diante de uma mesa de café",
       },
-      { src: palestraClassificacao, alt: "Andrea explica a classificação de grãos de café" },
     ],
   },
   {

@@ -12,6 +12,8 @@ import {
   Coffee,
   MapPin,
   Award,
+  Tag,
+  Trophy,
   Users,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -28,6 +30,8 @@ import {
   whatsappUrl,
   type CatalogCategory,
 } from "@/lib/cafeistica";
+import iconeCoador from "@/assets/icones/coador.webp";
+import iconeXicara from "@/assets/icones/xicara.webp";
 import workshopPhoto from "@/assets/coffee-workshop.jpg";
 import educatorPhoto from "@/assets/coffee-educator.jpg";
 import labPhoto from "@/assets/coffee-lab.jpg";
@@ -178,7 +182,7 @@ function CategoryDialog({ category }: { category: CatalogCategory }) {
               <article key={item.id} className="catalog-card">
                 <div className="catalog-photo">
                   {item.photo ? (
-                    <img src={item.photo} alt={`Arte do curso ${item.name}`} loading="lazy" />
+                    <img src={item.photo} alt="" width={520} height={520} loading="lazy" />
                   ) : (
                     <div className="catalog-photo-fallback">
                       <Coffee aria-hidden="true" />
@@ -400,8 +404,7 @@ function Index() {
                   <Award /> Certificada <strong>BSCA Academy</strong>
                 </span>
                 <span>
-                  <span aria-hidden="true">🏆</span> Juíza de{" "}
-                  <strong>campeonatos de barismo</strong>
+                  <Trophy /> Juíza de <strong>campeonatos de barismo</strong>
                 </span>
                 <span>
                   <Users />
@@ -412,14 +415,18 @@ function Index() {
             <div className="hero-art">
               <Brand markOnly />
               <a className="hero-label hero-label-top" href="#lab">
-                <span className="icon-tile icon-pink">☕</span>
+                <span className="icon-tile icon-brand">
+                  <img src={iconeXicara} alt="" width={360} height={360} />
+                </span>
                 <span>
                   <strong>Lab Escola de Café</strong>
                   <small>aulas presenciais em SP</small>
                 </span>
               </a>
               <a className="hero-label hero-label-bottom" href="#rotulagem">
-                <span className="icon-tile icon-orange">🏷️</span>
+                <span className="icon-tile icon-orange">
+                  <Tag aria-hidden="true" />
+                </span>
                 <span>
                   <strong>Rotulagem</strong>
                   <small>adequação às normas e comunicação estratégica</small>
@@ -448,7 +455,14 @@ function Index() {
                   target="_blank"
                   rel="noopener noreferrer"
                 >
-                  <span className={`icon-tile icon-${course.tone}`}>{course.icon}</span>
+                  <img
+                    className="course-icon"
+                    src={course.icon}
+                    alt=""
+                    width={360}
+                    height={360}
+                    loading="lazy"
+                  />
                   <h3>{course.name}</h3>
                   <p>{course.description}</p>
                   {(course.date || course.price !== null || course.vacancies !== null) && (
@@ -702,6 +716,9 @@ function Index() {
 
         <section id="comunidade" className="community-section">
           <div className="container community-inner reveal">
+            <span className="community-icon">
+              <img src={iconeCoador} alt="" width={360} height={360} loading="lazy" />
+            </span>
             <div>
               <p className="handwritten">comunidade</p>
               <h2>Cafeística em Gotas</h2>

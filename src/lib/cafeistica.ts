@@ -1,3 +1,7 @@
+import iconeAroma from "@/assets/icones/aroma.webp";
+import iconeCoador from "@/assets/icones/coador.webp";
+import iconeRoda from "@/assets/icones/roda-sensorial.webp";
+import iconeXicara from "@/assets/icones/xicara.webp";
 import labPhoto from "@/assets/coffee-lab.jpg";
 import categoriaRapidos from "@/assets/categorias/cursos-rapidos.jpg";
 import categoriaFormacao from "@/assets/categorias/formacao-barista.jpg";
@@ -36,7 +40,6 @@ export interface Course {
   photo: string | null;
   active: boolean;
   icon: string;
-  tone: string;
 }
 
 export const courses: Course[] = [
@@ -50,8 +53,7 @@ export const courses: Course[] = [
     vacancies: null,
     photo: labPhoto,
     active: true,
-    icon: "☕",
-    tone: "pink",
+    icon: iconeCoador,
   },
   {
     id: "online",
@@ -63,8 +65,7 @@ export const courses: Course[] = [
     vacancies: null,
     photo: null,
     active: true,
-    icon: "💻",
-    tone: "orange",
+    icon: iconeXicara,
   },
   {
     id: "personal",
@@ -77,8 +78,7 @@ export const courses: Course[] = [
     vacancies: null,
     photo: null,
     active: true,
-    icon: "🎯",
-    tone: "blue",
+    icon: iconeAroma,
   },
   {
     id: "brasil",
@@ -90,8 +90,7 @@ export const courses: Course[] = [
     vacancies: null,
     photo: null,
     active: true,
-    icon: "📍",
-    tone: "warm",
+    icon: iconeRoda,
   },
 ];
 
@@ -221,7 +220,7 @@ export const catalog: CatalogCourse[] = [
     priceNote: null,
     date: null,
     vacancies: null,
-    photo: null,
+    photo: baristaFundamental, // provisória: ainda não há foto própria
     active: true,
   },
   {
@@ -321,7 +320,7 @@ export const catalog: CatalogCourse[] = [
     priceNote: null,
     date: null,
     vacancies: null,
-    photo: null,
+    photo: baristaFundamental, // provisória: ainda não há foto própria
     active: true,
   },
 ];

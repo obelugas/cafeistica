@@ -1,4 +1,7 @@
 import labPhoto from "@/assets/coffee-lab.jpg";
+import categoriaRapidos from "@/assets/categorias/cursos-rapidos.jpg";
+import categoriaFormacao from "@/assets/categorias/formacao-barista.jpg";
+import categoriaImersoes from "@/assets/categorias/imersoes-avancadas.jpg";
 import cafeIniciantes from "@/assets/cursos/cafe-para-iniciantes.jpg";
 import metodosFiltrados from "@/assets/cursos/metodos-filtrados.jpg";
 import experienciaSensorial from "@/assets/cursos/experiencia-sensorial.jpg";
@@ -98,21 +101,29 @@ export const activeCourses = (items: Course[]) => items.filter((course) => cours
 
 export type CatalogCategory = "rapidos" | "formacao" | "imersoes";
 
-export const catalogCategories: { id: CatalogCategory; label: string; description: string }[] = [
+export const catalogCategories: {
+  id: CatalogCategory;
+  label: string;
+  description: string;
+  photo: string;
+}[] = [
   {
     id: "rapidos",
     label: "Cursos rápidos",
     description: "Cafeística Lab Express: o primeiro passo no café de qualidade.",
+    photo: categoriaRapidos,
   },
   {
     id: "formacao",
     label: "Formação barista",
     description: "Para quem quer trabalhar com café, do básico ao avançado.",
+    photo: categoriaFormacao,
   },
   {
     id: "imersoes",
     label: "Imersões avançadas",
     description: "Um dia inteiro de prática para aprofundar técnica e sensorial.",
+    photo: categoriaImersoes,
   },
 ];
 
@@ -316,6 +327,9 @@ export const catalog: CatalogCourse[] = [
 ];
 
 export const activeCatalog = (items: CatalogCourse[]) => items.filter((item) => item.active);
+
+export const parseCatalogCategory = (value: unknown): CatalogCategory | undefined =>
+  catalogCategories.find((category) => category.id === value)?.id;
 
 export const formatBRL = (value: number) =>
   value.toLocaleString("pt-BR", {

@@ -1597,13 +1597,6 @@ h3 {
 .catalog {
   margin-top: 56px;
 }
-.catalog-head {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-end;
-  gap: 24px;
-  flex-wrap: wrap;
-}
 .catalog-script {
   font-family: var(--font-hand);
   font-weight: 700;
@@ -1611,40 +1604,158 @@ h3 {
   color: var(--orange-end);
   line-height: 1;
 }
-.catalog-head h3 {
+.catalog-title {
   font-size: 34px;
   line-height: 1.1;
   margin-top: 4px;
 }
-.catalog-tabs {
+.category-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+  margin-top: 28px;
+}
+.category-card {
+  position: relative;
   display: flex;
-  gap: 8px;
-  flex-wrap: wrap;
-}
-.catalog-tabs button {
-  border: 1.5px solid var(--border);
-  background: var(--card);
-  color: var(--foreground);
-  border-radius: 999px;
-  padding: 10px 20px;
-  font-weight: 600;
-  font-size: 15px;
-  cursor: pointer;
-  transition:
-    background 0.2s,
-    color 0.2s,
-    border-color 0.2s;
-}
-.catalog-tabs button.is-active {
-  background: var(--gradient-brand);
+  min-height: 380px;
+  padding: 28px;
+  border-radius: 24px;
+  overflow: hidden;
   color: var(--light);
-  border-color: transparent;
-  box-shadow: var(--shadow-brand);
+  text-align: left;
+  cursor: pointer;
+  background: var(--gradient-brand);
+  transition:
+    transform 0.25s,
+    box-shadow 0.25s;
 }
-.catalog-description {
+.category-card:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-soft);
+}
+.category-card:focus-visible,
+.catalog-close:focus-visible {
+  outline: 3px solid var(--orange);
+  outline-offset: 3px;
+}
+.category-formacao {
+  background: linear-gradient(120deg, var(--plum), var(--purple));
+}
+.category-imersoes {
+  background: var(--plum);
+}
+.category-card img {
+  position: absolute;
+  right: -34px;
+  bottom: -34px;
+  width: 230px;
+  height: 230px;
+  border-radius: 50%;
+  object-fit: cover;
+  transition: transform 0.35s;
+}
+.category-card:hover img {
+  transform: scale(1.04);
+}
+.category-copy {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+.category-copy strong {
+  font-size: 28px;
+  line-height: 1.1;
+  font-weight: 800;
+}
+.category-description {
+  margin-top: 10px;
+  font-size: 16px;
+  line-height: 1.5;
+}
+.category-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 20px;
+  padding: 10px 18px;
+  border-radius: 999px;
+  background: var(--light);
+  color: var(--plum);
+  font-size: 15px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.category-cta svg {
+  width: 17px;
+  height: 17px;
+}
+.catalog-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: oklch(0.17 0.042 318 / 75%);
+}
+.catalog-dialog {
+  position: fixed;
+  z-index: 101;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  flex-direction: column;
+  width: min(1240px, calc(100vw - 48px));
+  max-height: calc(100dvh - 48px);
+  border-radius: 28px;
+  overflow: hidden;
+  background: var(--background);
+  color: var(--foreground);
+}
+.catalog-dialog:focus {
+  outline: none;
+}
+.catalog-dialog-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 20px;
+  padding: 26px 32px 20px;
+  border-bottom: 1px solid var(--border);
+}
+.catalog-dialog-head h2 {
+  font-size: 32px;
+  line-height: 1.1;
+}
+.catalog-dialog-head p {
+  margin-top: 6px;
   color: var(--muted-foreground);
-  margin-top: 14px;
-  font-size: 17px;
+  font-size: 16px;
+  line-height: 1.45;
+}
+.catalog-close {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: var(--plum);
+  color: var(--light);
+  cursor: pointer;
+}
+.catalog-close svg {
+  width: 22px;
+  height: 22px;
+}
+.catalog-dialog-body {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 28px 32px 36px;
+}
+.catalog-dialog-body .catalog-grid {
+  margin-top: 0;
 }
 .catalog-grid {
   display: grid;
@@ -1824,18 +1935,56 @@ h3 {
   .catalog-grid.count-4 {
     grid-template-columns: 1fr;
   }
-  .catalog-head h3 {
+  .catalog-title {
     font-size: 28px;
   }
-  .catalog-tabs {
-    flex-wrap: nowrap;
-    overflow-x: auto;
-    margin: 0 -20px;
-    padding: 4px 20px 8px;
-    scrollbar-width: none;
+  .category-grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+    margin-top: 20px;
   }
-  .catalog-tabs button {
-    white-space: nowrap;
+  .category-card {
+    min-height: 190px;
+    padding: 22px;
+  }
+  .category-card img {
+    width: 170px;
+    height: 170px;
+    right: -42px;
+    bottom: -30px;
+  }
+  .category-copy {
+    max-width: calc(100% - 96px);
+  }
+  .category-copy strong {
+    font-size: 24px;
+  }
+  .category-description {
+    font-size: 15px;
+    line-height: 1.4;
+    margin-bottom: 16px;
+  }
+  .category-cta {
+    margin-top: auto;
+  }
+  .catalog-dialog {
+    inset: 0;
+    transform: none;
+    width: 100%;
+    max-height: none;
+    border-radius: 0;
+  }
+  .catalog-dialog-head {
+    padding: 18px 20px 16px;
+  }
+  .catalog-dialog-head h2 {
+    font-size: 26px;
+  }
+  .catalog-dialog-head p {
+    font-size: 15px;
+  }
+  .catalog-dialog-body {
+    padding: 20px 20px 32px;
   }
   .catalog-grid {
     grid-template-columns: 1fr;

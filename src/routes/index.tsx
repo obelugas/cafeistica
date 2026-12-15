@@ -1,5 +1,6 @@
-import { createFileRoute } from "@tanstack/react-router";
-import { useEffect, useState, type FormEvent, type ReactNode } from "react";
+import { createFileRoute, useRouter } from "@tanstack/react-router";
+import * as Dialog from "@radix-ui/react-dialog";
+import { useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
 import {
   ArrowRight,
   Check,
@@ -23,6 +24,7 @@ import {
   contactMessage,
   courses,
   formatBRL,
+  parseCatalogCategory,
   whatsappUrl,
   type CatalogCategory,
 } from "@/lib/cafeistica";
@@ -31,6 +33,11 @@ import educatorPhoto from "@/assets/coffee-educator.jpg";
 import labPhoto from "@/assets/coffee-lab.jpg";
 
 export const Route = createFileRoute("/")({
+  // ?cursos=formacao abre a janela da categoria: permite link direto e o "voltar" do celular.
+  validateSearch: (search: Record<string, unknown>): { cursos?: CatalogCategory } => {
+    const cursos = parseCatalogCategory(search["cursos"]);
+    return cursos ? { cursos } : {};
+  },
   head: () => ({
     meta: [
       { title: "Cafeística | Cursos de café, rotulagem e experiências" },
@@ -94,91 +101,138 @@ function WhatsAppLink({
 }
 
 function CourseCatalog() {
-  const [category, setCategory] = useState<CatalogCategory>("rapidos");
+  const { cursos: category } = Route.useSearch();
+  const navigate = Route.useNavigate();
+  const router = useRouter();
+  const openedHere = useRef(false);
+
+  function openCategory(id: CatalogCategory) {
+    openedHere.current = true;
+    void navigate({ search: { cursos: id }, resetScroll: false });
+  }
+
+  function closeCategory() {
+    if (openedHere.current) {
+      openedHere.current = false;
+      router.history.back();
+      return;
+    }
+    void navigate({ search: {}, replace: true, resetScroll: false });
+  }
+
+  return (
+    <div className="catalog reveal" id="catalogo">
+      <span className="catalog-script">escolha o seu curso</span>
+      <h3 className="catalog-title">Catálogo de cursos</h3>
+      <div className="category-grid">
+        {catalogCategories.map((item) => {
+          const items = activeCatalog(catalog).filter((course) => course.category === item.id);
+          return (
+            <button
+              key={item.id}
+              type="button"
+              className={`category-card category-${item.id}`}
+              aria-haspopup="dialog"
+              onClick={() => openCategory(item.id)}
+            >
+              <span className="category-copy">
+                <strong>{item.label}</strong>
+                <span className="category-description">{item.description}</span>
+                <span className="category-cta">
+                  Ver {items.length} {items.length === 1 ? "curso" : "cursos"}
+                  <ArrowRight aria-hidden="true" />
+                </span>
+              </span>
+              <img src={item.photo} alt="" width={520} height={520} loading="lazy" />
+            </button>
+          );
+        })}
+      </div>
+      <Dialog.Root open={category !== undefined} onOpenChange={(open) => !open && closeCategory()}>
+        {category && <CategoryDialog category={category} />}
+      </Dialog.Root>
+    </div>
+  );
+}
+
+function CategoryDialog({ category }: { category: CatalogCategory }) {
   const items = activeCatalog(catalog).filter((item) => item.category === category);
   const current = catalogCategories.find((item) => item.id === category);
 
   return (
-    <div className="catalog reveal" id="catalogo">
-      <div className="catalog-head">
-        <div>
-          <span className="catalog-script">escolha o seu curso</span>
-          <h3>Catálogo de cursos</h3>
+    <Dialog.Portal>
+      <Dialog.Overlay className="catalog-overlay" />
+      <Dialog.Content className="catalog-dialog">
+        <div className="catalog-dialog-head">
+          <div>
+            <Dialog.Title>{current?.label}</Dialog.Title>
+            <Dialog.Description>{current?.description}</Dialog.Description>
+          </div>
+          <Dialog.Close className="catalog-close" aria-label="Fechar">
+            <X aria-hidden="true" />
+          </Dialog.Close>
         </div>
-        <div className="catalog-tabs" role="tablist" aria-label="Categorias de cursos">
-          {catalogCategories.map((item) => (
-            <button
-              key={item.id}
-              type="button"
-              role="tab"
-              aria-selected={item.id === category}
-              className={item.id === category ? "is-active" : ""}
-              onClick={() => setCategory(item.id)}
-            >
-              {item.label}
-            </button>
-          ))}
-        </div>
-      </div>
-      {current && <p className="catalog-description">{current.description}</p>}
-      <div className={`catalog-grid count-${items.length}`}>
-        {items.map((item) => (
-          <article key={item.id} className="catalog-card">
-            <div className="catalog-photo">
-              {item.photo ? (
-                <img src={item.photo} alt={`Arte do curso ${item.name}`} loading="lazy" />
-              ) : (
-                <div className="catalog-photo-fallback">
-                  <Coffee aria-hidden="true" />
-                  <span>Cafeística Lab</span>
-                </div>
-              )}
-            </div>
-            <div className="catalog-body">
-              <span className="catalog-level">{item.level}</span>
-              <h4>{item.name}</h4>
-              <p>{item.summary}</p>
-              {item.highlights.length > 0 && (
-                <ul>
-                  {item.highlights.map((highlight) => (
-                    <li key={highlight}>
-                      <Check aria-hidden="true" />
-                      {highlight}
-                    </li>
-                  ))}
-                </ul>
-              )}
-              {(item.duration || item.date || item.vacancies !== null) && (
-                <div className="catalog-meta">
-                  {item.duration && <span>{item.duration}</span>}
-                  {item.date && <span>{item.date}</span>}
-                  {item.vacancies !== null && <span>Até {item.vacancies} alunos</span>}
-                </div>
-              )}
-              <div className="catalog-foot">
-                {item.price !== null && (
-                  <div className="catalog-price">
-                    {item.oldPrice !== null && <s>{formatBRL(item.oldPrice)}</s>}
-                    <strong>{formatBRL(item.price)}</strong>
-                    {item.priceNote && <small>{item.priceNote}</small>}
-                  </div>
-                )}
-                <a
-                  className="catalog-cta"
-                  href={whatsappUrl(
-                    `Olá, Cafeística! Tenho interesse no curso ${item.name}. Quais são as próximas turmas?`,
+        <div className="catalog-dialog-body">
+          <div className={`catalog-grid count-${items.length}`}>
+            {items.map((item) => (
+              <article key={item.id} className="catalog-card">
+                <div className="catalog-photo">
+                  {item.photo ? (
+                    <img src={item.photo} alt={`Arte do curso ${item.name}`} loading="lazy" />
+                  ) : (
+                    <div className="catalog-photo-fallback">
+                      <Coffee aria-hidden="true" />
+                      <span>Cafeística Lab</span>
+                    </div>
                   )}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  Quero me inscrever <ArrowRight aria-hidden="true" />
-                </a>
-              </div>
-            </div>
-          </article>
-        ))}
-      </div>
-    </div>
+                </div>
+                <div className="catalog-body">
+                  <span className="catalog-level">{item.level}</span>
+                  <h4>{item.name}</h4>
+                  <p>{item.summary}</p>
+                  {item.highlights.length > 0 && (
+                    <ul>
+                      {item.highlights.map((highlight) => (
+                        <li key={highlight}>
+                          <Check aria-hidden="true" />
+                          {highlight}
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                  {(item.duration || item.date || item.vacancies !== null) && (
+                    <div className="catalog-meta">
+                      {item.duration && <span>{item.duration}</span>}
+                      {item.date && <span>{item.date}</span>}
+                      {item.vacancies !== null && <span>Até {item.vacancies} alunos</span>}
+                    </div>
+                  )}
+                  <div className="catalog-foot">
+                    {item.price !== null && (
+                      <div className="catalog-price">
+                        {item.oldPrice !== null && <s>{formatBRL(item.oldPrice)}</s>}
+                        <strong>{formatBRL(item.price)}</strong>
+                        {item.priceNote && <small>{item.priceNote}</small>}
+                      </div>
+                    )}
+                    <a
+                      className="catalog-cta"
+                      href={whatsappUrl(
+                        `Olá, Cafeística! Tenho interesse no curso ${item.name}. Quais são as próximas turmas?`,
+                      )}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      Quero me inscrever <ArrowRight aria-hidden="true" />
+                    </a>
+                  </div>
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+      </Dialog.Content>
+    </Dialog.Portal>
   );
 }
 

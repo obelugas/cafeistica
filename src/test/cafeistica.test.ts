@@ -6,6 +6,7 @@ import {
   catalogCategories,
   contactMessage,
   courses,
+  parseCatalogCategory,
   whatsappUrl,
   WHATSAPP_NUMBER,
 } from "@/lib/cafeistica";
@@ -44,5 +45,16 @@ describe("Cafeística contact and courses", () => {
       expect(item.price).not.toBeNull();
     }
     expect(activeCatalog([{ ...catalog[0]!, active: false }])).toEqual([]);
+  });
+  it("gives every category button a photo and at least one active course", () => {
+    for (const category of catalogCategories) {
+      expect(category.photo).toBeTruthy();
+      expect(activeCatalog(catalog).some((item) => item.category === category.id)).toBe(true);
+    }
+  });
+  it("only opens known categories from the URL", () => {
+    expect(parseCatalogCategory("formacao")).toBe("formacao");
+    expect(parseCatalogCategory("qualquer")).toBeUndefined();
+    expect(parseCatalogCategory(undefined)).toBeUndefined();
   });
 });

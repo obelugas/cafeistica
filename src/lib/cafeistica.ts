@@ -208,7 +208,7 @@ export const catalog: CatalogCourse[] = [
   {
     id: "experiencia-sensorial",
     category: "rapidos",
-    name: "Experiência Sensorial",
+    name: "Sensorial para Cafés: Nível 1 (Introdutório)",
     level: "Curso rápido · Introdução aos sabores e aromas do café",
     summary:
       "Para quem quer ir além do básico e desenvolver um paladar mais apurado, entusiastas ou profissionais.",
@@ -308,7 +308,7 @@ export const catalog: CatalogCourse[] = [
   {
     id: "oficina-sensorial",
     category: "imersoes",
-    name: "Oficina Sensorial para Cafés",
+    name: "Sensorial para Cafés: Nível 2 (Intermediário)",
     level: "Imersão · Módulo imersivo",
     summary:
       "Desenvolva a habilidade de perceber, reconhecer e nomear os atributos e as notas sensoriais dos cafés.",

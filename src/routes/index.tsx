@@ -410,8 +410,13 @@ function Index() {
                   <Trophy /> Juíza de <strong>campeonatos de barismo</strong>
                 </span>
                 <span>
-                  <Users />
-                  <strong>13 mil</strong> coffee lovers
+                  <Instagram /> <strong>13 mil</strong> seguidores
+                </span>
+                <span>
+                  <Users /> Mais de <strong>300 alunos</strong>
+                </span>
+                <span>
+                  <Tag /> Mais de <strong>150 marcas</strong> atendidas
                 </span>
               </div>
             </div>
@@ -669,8 +674,8 @@ function Index() {
             </div>
             <div className="bio-copy reveal">
               <p>
-                Andrea Menocci é nutricionista, barista e pós-graduada em Gastronomia e Docência do
-                Ensino Superior. Barista e criadora de conteúdo desde 2017, é instrutora de Barismo
+                Andrea Menocci é nutricionista e pós-graduada em Gastronomia e Docência do Ensino
+                Superior. Barista e criadora de conteúdo desde 2017, é instrutora de Barismo
                 certificada pela BSCA Academy e pela SCA (Specialty Coffee Association), além de
                 docente em cursos do Sindicafé-SP e do Cult SP Pró.
               </p>
